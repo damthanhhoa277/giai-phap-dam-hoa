@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bộ SKILLS – Hướng dẫn cài và dùng – Đàm Hoa</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✳️</text></svg>">
+<!-- QUÀ 7 — BỘ SKILLS · RUỘT QUÀ (chỉ gửi trong nhóm Zalo + email, không gắn công khai). NGỌC 30/11/2026 tối. -->
+<link rel="stylesheet" href="bai-test.css">
+<style>
+  .o{border:1px solid #e5dccb;border-radius:12px;padding:12px;background:#fffdf8;white-space:pre-wrap;font-size:15px;line-height:1.55;margin:10px 0;word-break:break-word}
+  .ma{font-family:Consolas,Menlo,monospace;font-size:14px}
+  .chep{display:block;width:100%;margin:6px 0 4px}
+  .buoc{display:inline-block;background:#1f1f1f;color:#ffd84d;font-weight:700;border-radius:999px;padding:2px 12px;font-size:14px}
+  ol.lam li,ul.lam li{margin:6px 0}
+  .meo{background:#eef6ff;border-left:4px solid #0068FF;padding:10px 12px;border-radius:8px;margin:10px 0;font-size:14.6px}
+  .vid{background:#fff4e5;border-left:4px solid #ec5426;padding:10px 12px;border-radius:8px;margin:10px 0;font-size:14.6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brandbar"><span><b>Đàm Hoa</b> · Xây kênh bằng AI</span><span>Bộ SKILLS</span></div>
+
+  <div class="card hero">
+    <div class="in">
+      <span class="tag">QUÀ CỦA BẠN · BỘ SKILLS</span>
+      <h1>Chúc mừng bạn! Cài một lần — <span class="hl">video tự động mãi mãi</span></h1>
+      <div class="rule"></div>
+      <p class="sub">Từ hôm nay bạn có một trợ lý làm video không biết mệt. Bước 1–4 chỉ làm <b>một lần duy nhất</b>. Từ bước 5, bạn chỉ nói một câu, Claude làm bao nhiêu video cũng được — còn bạn ngồi duyệt.</p>
+      <a class="btn" href="bo-skills-dam-hoa.zip" download>⬇️ Tải file Bộ SKILLS (6 skill)</a>
+      <div class="vid">🎬 Chưa rành máy tính? Mở <b>4 video Hoa quay màn hình, cầm tay chỉ chuột</b> trong tin ghim nhóm Zalo: cài Claude · cài Obsidian · chọn gói Claude Pro · dành cho máy Mac. Vừa xem vừa bấm theo, xong là cài được.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="buoc">BƯỚC 1</span>
+    <h2>Cài Claude và Node.js (một lần)</h2>
+    <div class="rule"></div>
+    <ol class="lam">
+      <li><b>Ứng dụng Claude cho máy tính:</b> vào <b>claude.com/download</b> → tải bản cho Windows hoặc Mac → cài → đăng nhập → chọn gói <b>Pro</b>. Mở ứng dụng, bấm thẻ <b>Code</b>.</li>
+      <li><b>Node.js</b> (phần mềm nền để dựng video): vào <b>nodejs.org</b> → tải bản <b>LTS</b> → cài, bấm Next tới hết.</li>
+    </ol>
+    <div class="meo">💡 Ngại cài Node.js? Mở thẻ Code rồi gõ: <i>"Cài giúp mình Node.js bản LTS"</i> — Claude tự làm.</div>
+  </div>
+
+  <div class="card">
+    <span class="buoc">BƯỚC 2</span>
+    <h2>Cài Bộ SKILLS cho Claude (một lần)</h2>
+    <div class="rule"></div>
+    <p>Bộ SKILLS gồm <b>skill Remotion</b> (bộ dựng video chính thức của Remotion) + <b>6 skill của Hoa</b>: làm video hàng loạt · nhân bản giọng nói · nhân vật hoạt hình nói · ghép video quay thật · hẹn lịch đăng · học từ video tốt nhất.</p>
+    <ol class="lam">
+      <li>Giải nén file <b>bo-skills-dam-hoa.zip</b> vừa tải vào thư mục <b>Documents</b> (Tài liệu).</li>
+      <li>Trong thẻ Code, chọn thư mục <b>Documents</b>, rồi chép câu này gửi Claude:</li>
+    </ol>
+    <div class="o" id="c2">Cài giúp mình bộ làm video:
+1. Chạy lệnh: npx create-video@latest --yes --blank --skills kenh-video
+2. Chép 6 thư mục skill trong "bo-skills-dam-hoa" vào thư mục .claude/skills của dự án kenh-video.
+3. Mở dự án kenh-video, kiểm tra đã có đủ skill Remotion + 6 skill của Đàm Hoa chưa, báo mình 1 câu.</div>
+    <button class="btn chep" type="button" data-chep="c2">📋 Chép câu cài Bộ SKILLS</button>
+  </div>
+
+  <div class="card">
+    <span class="buoc">BƯỚC 3</span>
+    <h2>Cài "Claude cho Chrome" — đôi tay để Claude đăng bài (một lần)</h2>
+    <div class="rule"></div>
+    <p>Bước này <b>không phải skill</b>, mà là tiện ích giúp Claude tự bấm trên Meta Business Suite. Skill <b>hẹn lịch đăng</b> và <b>học từ video tốt nhất</b> cần nó.</p>
+    <ol class="lam">
+      <li>Mở Chrome → vào Chrome Web Store → tìm <b>Claude</b> → Thêm vào Chrome → đăng nhập cùng tài khoản Claude.</li>
+      <li>Trong Chrome, đăng nhập <b>business.facebook.com</b> bằng tài khoản quản lý trang.</li>
+      <li>Trong thẻ Code, khi Claude hỏi kết nối Chrome thì bấm đồng ý.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <span class="buoc">BƯỚC 4</span>
+    <h2>Giọng của bạn + nhân vật của bạn (một lần, ~15 phút)</h2>
+    <div class="rule"></div>
+    <p><b>① Giọng nói — miễn phí:</b> lấy điện thoại thu <b>10–15 giây</b> giọng của bạn, đọc tươi như đang nói chuyện, chỗ yên tĩnh. Chép file vào thư mục <b>kenh-video › giong</b>. Từ nay mọi video Claude đọc bằng chính giọng bạn (dùng OmniVoice, phần mềm nhân bản giọng miễn phí, có tiếng Việt).</p>
+    <p style="margin-top:10px"><b>② Nhân vật hoạt hình:</b> mở <b>ChatGPT</b>, gửi 1 ảnh rõ mặt của bạn, xin ảnh nhân vật hoạt hình nền trắng: một ảnh miệng ngậm, một ảnh miệng mở — vài tư thế (chỉ tay, giơ ngón cái, chống cằm). Chép vào thư mục <b>kenh-video › nhan-vat</b>.</p>
+    <div class="o" id="c3b">Mình đã để giọng mẫu trong thư mục giong và ảnh nhân vật trong thư mục nhan-vat. Dùng skill nhan-ban-giong-noi và nhan-vat-hoat-hinh-noi chuẩn bị sẵn giọng + nhân vật của mình, rồi làm thử 1 video 15 giây cho mình xem.</div>
+    <button class="btn chep" type="button" data-chep="c3b">📋 Chép câu chuẩn bị giọng + nhân vật</button>
+    <div class="meo">💡 Thích dùng mặt thật? Bỏ qua phần ② — quay vài câu bằng điện thoại, Claude ghép (xem cuối bước 5).</div>
+  </div>
+
+  <div class="card">
+    <span class="buoc">BƯỚC 5</span>
+    <h2>Nói 1 câu — có ngay cả loạt video</h2>
+    <div class="rule"></div>
+    <p>Lần đầu Claude hỏi bạn 3 điều (kênh về gì · khách là ai · link trang), từ đó tự nhớ mãi. Chép câu này gửi Claude:</p>
+    <div class="o" id="c4">Dùng skill lam-video-hang-loat, làm 7 video cho tuần này. Làm xong dừng lại cho mình duyệt.</div>
+    <button class="btn chep" type="button" data-chep="c4">📋 Chép câu làm video</button>
+    <div class="meo">💡 <b>Số 7 chỉ là ví dụ</b> cho 1 tuần, mỗi ngày 1 video. Muốn 30 video cho cả tháng, hay 3 video mỗi ngày? Đổi số trong câu là xong — Claude làm bao nhiêu cũng được.</div>
+    <p style="margin-top:12px"><b>Muốn có mặt mình trong video?</b> Quay vài câu bằng điện thoại, chép vào thư mục <b>quay-that</b> trong kenh-video. Có video mẫu bạn thích thì gửi kèm link — Claude edit <b>đúng kiểu đó</b>: hình minh hoạ, phụ đề nhảy chữ, thẻ tiêu đề, cắt nhịp nhanh.</p>
+    <div class="o" id="c4b">Dùng skill ghep-video-quay-that, edit các video trong thư mục quay-that theo đúng kiểu video mẫu này: [dán link video mẫu]. Xong cho mình xem.</div>
+    <button class="btn chep" type="button" data-chep="c4b">📋 Chép câu ghép video quay thật</button>
+  </div>
+
+  <div class="card">
+    <span class="buoc">BƯỚC 6</span>
+    <h2>Duyệt xong → Claude hẹn lịch đăng</h2>
+    <div class="rule"></div>
+    <div class="o" id="c5">Mình đã duyệt video trong thư mục tuan-nay. Dùng skill hen-lich-dang-video, đăng mỗi ngày 1 video lúc [giờ] bắt đầu từ [ngày] lên trang [tên trang] và Instagram.</div>
+    <button class="btn chep" type="button" data-chep="c5">📋 Chép câu hẹn lịch</button>
+    <div class="meo">💡 Video đầu tiên Claude chụp màn hình cho bạn xem trước khi bấm "Lên lịch". Bạn gật đầu, Claude mới làm tiếp cả tuần.</div>
+  </div>
+
+  <div class="card">
+    <span class="buoc">BƯỚC 7</span>
+    <h2>Cuối tuần: video sau tốt hơn video trước</h2>
+    <div class="rule"></div>
+    <div class="o" id="c6">Dùng skill hoc-tu-video-tot-nhat, xem các video tuần trước video nào tốt nhất và vì sao, rồi áp vào video tuần này.</div>
+    <button class="btn chep" type="button" data-chep="c6">📋 Chép câu học từ video tốt nhất</button>
+  </div>
+
+  <div class="card">
+    <h2>Vướng ở đâu?</h2>
+    <div class="rule"></div>
+    <p class="t">Chụp màn hình chỗ vướng gửi vào <b>nhóm Zalo</b> của Hoa, cả nhóm cùng gỡ. Muốn Hoa cài cùng từ đầu thì vào <b>buổi Zoom miễn phí</b> — lịch và link Zoom Hoa gửi trong nhóm Zalo.</p>
+    <a class="btn zalo" href="https://zalo.me/g/adohlltts6zacuoyoh0m" target="_blank" rel="noopener">Vào nhóm Zalo của Hoa →</a>
+  </div>
+  <p class="foot">© Đàm Hoa · Xây Kênh Bằng AI Cùng Đàm Hoa</p>
+</div>
+<script>
+(function(){
+  document.querySelectorAll('[data-chep]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=document.getElementById(b.getAttribute('data-chep')).textContent;
+      var xong=function(){ var c=b.textContent; b.textContent='✅ Đã chép, dán vào Claude nhé'; setTimeout(function(){b.textContent=c;},2200); };
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(xong,function(){chepCu(t);xong();}); }
+      else { chepCu(t); xong(); }
+    });
+  });
+  function chepCu(t){ var a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(a); }
+})();
+</script>
+</body>
+</html>
