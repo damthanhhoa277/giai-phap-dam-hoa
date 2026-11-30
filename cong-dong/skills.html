@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bộ SKILLS: Claude tự làm và tự đăng video mỗi ngày – Đàm Hoa</title>
+<meta name="description" content="6 bước để Claude tự nghĩ ý tưởng, viết kịch bản, dựng 7 video mỗi tuần và hẹn giờ đăng Facebook, Instagram. Bạn chỉ việc duyệt.">
+<meta property="og:title" content="Bộ SKILLS: Claude tự làm và tự đăng video mỗi ngày">
+<meta property="og:description" content="Cài bộ kỹ năng làm video, cho Claude vào Meta Business Suite, dán câu lệnh 7 video/tuần. Bạn chỉ việc duyệt.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://quatang.damthanhhoa.com/cong-dong/skills-anh-qua.jpg">
+<meta property="og:url" content="https://quatang.damthanhhoa.com/cong-dong/skills.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✳️</text></svg>">
+<!-- QUÀ 7 — BỘ SKILLS (trang Xây Kênh, video AI-V857) — NGỌC 30/11/2026. Ruột: trang-cong-qua/qua-7-skills-claude-tu-dang-video-30-11.md. Căn cứ lệnh: remotion.dev/docs/ai/claude-code -->
+<link rel="stylesheet" href="bai-test.css">
+<style>
+  .o{border:1px solid #e5dccb;border-radius:12px;padding:12px;background:#fffdf8;white-space:pre-wrap;font-size:15px;line-height:1.55;margin:10px 0;word-break:break-word}
+  .ma{font-family:Consolas,Menlo,monospace;font-size:14px}
+  .chep{display:block;width:100%;margin:6px 0 4px}
+  .buoc{display:inline-block;background:#1f1f1f;color:#ffd84d;font-weight:700;border-radius:999px;padding:2px 12px;font-size:14px}
+  ol.lam li,ul.lam li{margin:6px 0}
+  .luu{background:#fff4e5;border-left:4px solid #ec5426;padding:10px 12px;border-radius:8px;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brandbar"><span><b>Đàm Hoa</b> · Xây kênh bằng AI</span><span>Miễn phí</span></div>
+
+  <div class="card hero">
+    <div class="in">
+      <span class="tag">QUÀ · BỘ SKILLS</span>
+      <h1>Claude <span class="hl">tự làm và tự đăng video</span> mỗi ngày — bạn chỉ việc duyệt</h1>
+      <div class="rule"></div>
+      <p class="sub">6 bước: cài bộ kỹ năng làm video cho Claude, cho Claude vào Meta Business Suite, dán câu lệnh làm <b>7 video mỗi tuần</b>. Claude tự tìm ý tưởng, viết kịch bản, dựng video, hẹn giờ đăng Facebook + Instagram — và luôn <b>dừng lại chờ bạn duyệt</b>.</p>
+      <a class="btn" href="#b1">Bắt đầu →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Nói thật trước khi làm</h2>
+    <div class="rule"></div>
+    <ul class="lam">
+      <li>Cần <b>máy tính</b> (Windows hoặc Mac) và <b>gói Claude trả phí</b> (Pro trở lên).</li>
+      <li>Video làm ra là <b>video chữ + hình chuyển động</b> (mẹo, danh sách, hướng dẫn), không có người thật. Muốn có mặt mình thì quay thêm rồi ghép.</li>
+      <li>Bộ làm video Remotion <b>miễn phí cho cá nhân và công ty tối đa 3 người</b>.</li>
+    </ul>
+  </div>
+
+  <div class="card" style="border:2px solid #ec5426">
+    <h2>🎟 Chưa từng dùng Claude? Vào Zoom miễn phí, Hoa hướng dẫn từ đầu</h2>
+    <div class="rule"></div>
+    <p class="t">Nếu bạn chưa biết AI, chưa biết Claude là gì, hoặc làm theo mà vẫn chưa được: đăng ký <b>buổi Zoom miễn phí</b> của Hoa. Hoa hướng dẫn cài từng bước, làm cùng bạn trên máy thật.</p>
+    <p class="t">Bạn vào <b>nhóm Zalo của Hoa</b> để giữ chỗ, Hoa gửi lịch và link Zoom trong nhóm trước giờ học. Trước buổi học, Hoa gửi trong nhóm các video chuẩn bị ngắn (cài Claude, cài Obsidian, chọn gói Claude) để bạn làm trước — vào Zoom sẽ nhàn hơn nhiều.</p>
+    <a class="btn" href="https://zalo.me/g/adohlltts6zacuoyoh0m">Giữ chỗ Zoom miễn phí →</a>
+  </div>
+  <div class="card" id="b1">
+    <span class="buoc">BƯỚC 1</span>
+    <h2>Cài 2 thứ trên máy tính (làm 1 lần)</h2>
+    <div class="rule"></div>
+    <ol class="lam">
+      <li><b>Node.js</b>: vào <b>nodejs.org</b> → tải bản <b>LTS</b> → cài như phần mềm bình thường (bấm Next tới hết).</li>
+      <li><b>Ứng dụng Claude cho máy tính</b>: vào <b>claude.ai/download</b> → cài → đăng nhập → mở thẻ <b>Code</b>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <span class="buoc">BƯỚC 2</span>
+    <h2>Cài bộ kỹ năng làm video (Remotion skills)</h2>
+    <div class="rule"></div>
+    <p>Trong thẻ Code, chọn một thư mục trống (ví dụ <b>Documents › kenh-video</b>), rồi chép câu này gửi Claude:</p>
+    <div class="o ma" id="c2">Chạy giúp mình lệnh này để tạo dự án làm video có sẵn bộ kỹ năng Remotion:
+npx create-video@latest --yes --blank --skills kenh-video
+Xong thì mở thư mục kenh-video và cho mình biết đã cài được chưa.</div>
+    <button class="btn chep" type="button" data-chep="c2">📋 Chép câu này</button>
+    <p class="mini">Đã có dự án Remotion sẵn thì chỉ cần lệnh <b>npx remotion skills add</b>.</p>
+  </div>
+
+  <div class="card">
+    <span class="buoc">BƯỚC 3</span>
+    <h2>Cho Claude vào Meta Business Suite</h2>
+    <div class="rule"></div>
+    <ol class="lam">
+      <li>Cài tiện ích <b>Claude cho Chrome</b> (Chrome Web Store, tìm "Claude") → đăng nhập cùng tài khoản Claude.</li>
+      <li>Trong Chrome, đăng nhập <b>business.facebook.com</b> bằng tài khoản quản lý trang.</li>
+      <li>Trong thẻ Code, bật kết nối Chrome khi Claude hỏi. Từ giờ Claude mở được Business Suite để hẹn giờ đăng — <b>khi bạn cho phép</b>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <span class="buoc">BƯỚC 4</span>
+    <h2>Dán câu lệnh: 7 video cho 1 tuần</h2>
+    <div class="rule"></div>
+    <p>Sửa các chỗ trong [ ] cho đúng kênh của bạn rồi gửi Claude:</p>
+    <div class="o" id="c4">Mình làm kênh [chủ đề kênh] trên Facebook và Instagram, khách của mình là [ai, bao nhiêu tuổi, đang lo gì].
+Mỗi tuần làm giúp mình 7 video ngắn dưới 30 giây:
+1. Xem 10 video gần nhất của kênh mình [dán link trang] để nắm giọng và chủ đề.
+2. Tìm 7 ý tưởng cùng chủ đề đang được nhiều người xem, ghi rõ học từ video nào.
+3. Viết 7 kịch bản, 3 giây đầu phải khiến người xem dừng lại, câu ngắn, dễ hiểu.
+4. Dựng 7 video bằng Remotion skills: khổ dọc 9:16, chữ to dễ đọc trên điện thoại, lưu vào thư mục "tuan-nay".
+5. Viết sẵn chú thích + 3 hashtag cho từng video.
+6. Dừng lại, gửi mình xem 7 video. Mình duyệt xong mới làm bước hẹn lịch.</div>
+    <button class="btn chep" type="button" data-chep="c4">📋 Chép câu lệnh 7 video</button>
+  </div>
+
+  <div class="card">
+    <span class="buoc">BƯỚC 5</span>
+    <h2>Duyệt xong → Claude hẹn lịch đăng</h2>
+    <div class="rule"></div>
+    <div class="o" id="c5">Mình đã duyệt các video trong thư mục "tuan-nay". Mở Meta Business Suite trong Chrome, tạo thước phim cho trang [tên trang] và Instagram, mỗi ngày 1 video lúc [giờ] bắt đầu từ [ngày], dán đúng chú thích đã duyệt. Trước khi bấm "Lên lịch" video đầu tiên, chụp màn hình cho mình xem, mình đồng ý mới làm tiếp.</div>
+    <button class="btn chep" type="button" data-chep="c5">📋 Chép câu hẹn lịch</button>
+  </div>
+
+  <div class="card">
+    <span class="buoc">BƯỚC 6</span>
+    <h2>Mỗi tuần: video sau tốt hơn video trước</h2>
+    <div class="rule"></div>
+    <div class="o" id="c6">Mở Meta Business Suite → Thông tin chi tiết. Đọc lượt xem, lượt chia sẻ, lượt lưu của 7 video tuần trước. Cho mình biết video nào tốt nhất và vì sao (câu mở, chủ đề, độ dài). Dùng điều đó làm 7 video tuần này, rồi lại dừng chờ mình duyệt.</div>
+    <button class="btn chep" type="button" data-chep="c6">📋 Chép câu học từ video tốt nhất</button>
+    <div class="luu">Claude chỉ bấm đăng khi bạn đồng ý. Đừng bỏ câu "dừng lại chờ mình duyệt" trong các câu lệnh.</div>
+  </div>
+
+  <div class="card">
+    <h2>Vướng ở đâu?</h2>
+    <div class="rule"></div>
+    <p class="t">Chụp màn hình chỗ vướng, đăng vào nhóm <b>KINH DOANH ONLINE NHÀN TÊNH – NHỜ TRỢ LÝ AI CÙNG ĐÀM HOA</b>, cả nhóm cùng gỡ.</p>
+    <p class="t">Làm mãi vẫn chưa được? Đừng bỏ cuộc — <b>đăng ký Zoom miễn phí</b>, Hoa hướng dẫn trực tiếp:</p>
+    <a class="btn" href="https://zalo.me/g/adohlltts6zacuoyoh0m">Giữ chỗ Zoom miễn phí →</a>
+  </div>
+  <p class="privacy">🔒 Trang này không lưu gì của bạn.</p>
+</div>
+<script>
+(function(){
+  document.querySelectorAll('[data-chep]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=document.getElementById(b.getAttribute('data-chep')).textContent;
+      var xong=function(){ var c=b.textContent; b.textContent='✅ Đã chép, dán vào Claude nhé'; setTimeout(function(){b.textContent=c;},2200); };
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(xong,function(){chepCu(t);xong();}); }
+      else { chepCu(t); xong(); }
+    });
+  });
+  function chepCu(t){ var a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(a); }
+})();
+</script>
+</body>
+</html>
