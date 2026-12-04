@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vào lớp Zoom 3 tối xây kênh – Đàm Hoa</title>
+<meta name="description" content="Điền tên, số Zalo, email rồi bấm Vào lớp là vào Zoom ngay.">
+<meta property="og:title" content="Vào lớp Zoom 3 tối xây kênh cùng Đàm Hoa">
+<meta property="og:description" content="Miễn phí 3 tối: làm video AI đầu tiên trên điện thoại và biết vì sao video đăng lên không ai xem.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quatang.damthanhhoa.com/cong-dong/vao-lop.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎥</text></svg>">
+<!-- TRANG CHECK-IN VÀO ZOOM (MINH 02/12/2026, chưa lên mạng — chờ chị Hoa duyệt).
+     Luồng chị chốt 02/12: người học gửi bạn "link vào Zoom" = link trang này → điền 3 ô → bấm "Vào lớp"
+     → máy ghi Sheet LEAD (gửi ngầm, KHÔNG chờ) → chuyển thẳng sang Zoom. Không bắt mở thư.
+     Sửa 1 chỗ: CONFIG bên dưới (zoomLink mỗi đợt Zoom · giờ học).
+     Người rủ: link có đuôi ?nguon=ten-nguoi-ru (vd ?nguon=lan) → cột Nguồn trong Sheet. -->
+<link rel="stylesheet" href="bai-test.css">
+<style>
+  .lich{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .lich span{background:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px;color:var(--navy);font-weight:700}
+  .nho{font-size:12.8px;color:var(--ink-soft);margin-top:12px;line-height:1.55;text-align:center}
+  .btn.vao{font-size:19px;padding:17px 20px;background:#2D8CFF;box-shadow:0 5px 16px rgba(45,140,255,.35)}
+  .msg{display:none;font-size:14px;margin-top:12px;padding:12px 13px;border-radius:10px;line-height:1.55}
+  .msg.no{display:block;background:#FBEDE8;color:var(--no);border:1px solid #EBC9BD}
+  .msg.ok{display:block;background:#EAF5EE;color:var(--ok);border:1px solid #C3E2CF}
+  .xong{display:none;text-align:center}
+  .xong .big{font-size:46px;line-height:1;margin:4px 0 10px}
+  .xong p{font-size:15px;color:var(--ink-soft);margin-top:8px}
+  .ma{background:var(--ivory);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px;margin-top:12px;color:var(--navy)}
+  .lai{margin-top:6px}
+  input[type=text],input[type=tel],input[type=email]{width:100%;font-family:inherit;font-size:16px;padding:12px 13px;border-radius:11px;border:1.6px solid var(--line);background:#fff;color:var(--ink)}
+  input.err{border-color:var(--no);box-shadow:0 0 0 3px rgba(181,84,61,.12)}
+  label{display:block;font-size:13.5px;font-weight:800;color:var(--navy);margin:14px 0 5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brandbar"><span><b>Đàm Hoa</b> · Xây kênh bằng AI</span><span>Lớp Zoom miễn phí</span></div>
+
+  <div class="card" id="khuForm">
+    <span class="tag">🎥 LỚP ZOOM XÂY KÊNH · 20:00</span>
+    <h2>Điền 3 dòng rồi bấm <span style="color:var(--gold)">Vào lớp</span></h2>
+    <form id="f" novalidate>
+      <label for="ten">Tên của bạn</label>
+      <input id="ten" type="text" autocomplete="name" placeholder="Ví dụ: Lan">
+      <label for="sdt">Số điện thoại / Zalo</label>
+      <input id="sdt" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ví dụ: 0912 345 678">
+      <label for="email">Email (Hoa gửi quà vào đây)</label>
+      <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="Ví dụ: lan@gmail.com">
+      <button class="btn vao" id="btn" type="submit">Vào lớp →</button>
+      <div class="msg" id="msg"></div>
+      <p class="nho">Bấm "Vào lớp" là bạn đồng ý để Đàm Hoa gửi quà và lịch học qua email, Zalo. Bạn dừng nhận lúc nào cũng được. Hoa không đưa thông tin của bạn cho ai.</p>
+    </form>
+  </div>
+
+  <div class="card xong" id="khuXong">
+    <div class="big">🎉</div>
+    <h2 id="loiChao">Đang mở Zoom…</h2>
+    <p>Nếu Zoom chưa tự mở, bạn bấm nút dưới:</p>
+    <a class="btn vao" id="nutZoom" href="#">Mở Zoom →</a>
+    <div class="ma" id="khuMa"></div>
+    <p class="mini lai">Quà tối nay Hoa đã gửi vào email của bạn.</p>
+  </div>
+
+  <p class="foot">© Đàm Hoa · Xây Kênh Bằng AI Cùng Đàm Hoa</p>
+</div>
+
+<script>
+var CONFIG = {
+  apiUrl  : "https://script.google.com/macros/s/AKfycbyk5OId1qNFx3spEcH2wGa3Ol1vGTr70MWSznrmfQAs_xquEYk13xCO2xxFyOIOpIJ2sQ/exec",
+  /* ⬇ Mỗi đợt Zoom chỉ sửa 3 dòng này */
+  zoomLink: "",                 /* dán link Zoom, vd https://us06web.zoom.us/j/12345678901?pwd=... — để trống = lớp chưa mở */
+  maPhong : "",                 /* vd "123 4567 8901" — hiện ra phòng khi Zoom không tự mở */
+  matKhau : ""                  /* vd "dam hoa" */
+};
+/* Thử trên máy: thêm ?thu=1 vào link → không ghi Sheet, chuyển sang trang Zoom mẫu */
+var THU = /[?&]thu=1/.test(location.search);
+if (THU && !CONFIG.zoomLink) CONFIG.zoomLink = "https://zoom.us/test";
+/* Người rủ: ?nguon=ten-nguoi-ru (mặc định "zoom") */
+var NGUON = ((location.search.match(/[?&]nguon=([A-Za-z0-9-]{1,20})/) || [])[1] || 'zoom').toLowerCase();
+
+(function(){
+
+  var f = document.getElementById('f'), btn = document.getElementById('btn'), msg = document.getElementById('msg');
+  var oTen = document.getElementById('ten'), oSdt = document.getElementById('sdt'), oEmail = document.getElementById('email');
+  function bao(chu, loai){ msg.className = 'msg ' + (loai || 'no'); msg.innerHTML = chu; }
+  function chuanSdt(v){ return v.replace(/[\s.\-()]/g, '').replace(/^\+?84/, '0'); }
+
+  /* Tối 2, tối 3 (hoặc đã điền ở cổng quà): điền sẵn, chỉ việc bấm */
+  try {
+    var cu = JSON.parse(localStorage.getItem('dhKhach') || 'null');
+    if (cu){ if (cu.ten) oTen.value = cu.ten; if (cu.sdt) oSdt.value = cu.sdt; if (cu.email) oEmail.value = cu.email; }
+  } catch(e){}
+
+  function guiNgam(duLieu){
+    if (THU || !CONFIG.apiUrl) return;
+    var body = JSON.stringify(duLieu);
+    /* gửi ngầm, KHÔNG chờ trả lời: trang chuyển sang Zoom ngay, yêu cầu vẫn chạy tiếp */
+    try {
+      fetch(CONFIG.apiUrl, { method:'POST', mode:'no-cors', keepalive:true,
+        headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: body });
+    } catch(e){
+      try { navigator.sendBeacon(CONFIG.apiUrl, new Blob([body], {type:'text/plain;charset=utf-8'})); } catch(e2){}
+    }
+  }
+
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    [oTen, oSdt, oEmail].forEach(function(o){ o.classList.remove('err'); });
+    var ten = oTen.value.trim(), sdt = chuanSdt(oSdt.value), email = oEmail.value.trim().toLowerCase();
+    if (!ten){ oTen.classList.add('err'); oTen.focus(); return bao('Bạn cho Hoa xin tên với nhé.'); }
+    if (!/^0\d{9}$/.test(sdt)){ oSdt.classList.add('err'); oSdt.focus(); return bao('Số điện thoại/Zalo chưa đúng, bạn ghi đủ 10 số giúp Hoa nhé (ví dụ 0912 345 678).'); }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)){ oEmail.classList.add('err'); oEmail.focus(); return bao('Email chưa đúng, bạn kiểm tra lại giúp Hoa nhé.'); }
+    if (!CONFIG.zoomLink){ return bao('Lớp chưa mở phòng. Hoa sẽ báo giờ vào lớp trong nhóm Zalo, bạn quay lại link này đúng giờ nhé.', 'ok'); }
+
+    try{ localStorage.setItem('dhKhach', JSON.stringify({ten:ten, sdt:sdt, email:email})); }catch(e){}
+    guiNgam({ ten:ten, sdt:sdt, email:email, nguon:NGUON, qua:'zoom', dongy:true });
+
+    btn.disabled = true; btn.textContent = 'Đang vào lớp…';
+    document.getElementById('nutZoom').href = CONFIG.zoomLink;
+    document.getElementById('loiChao').textContent = 'Chào ' + ten + ', đang mở Zoom…';
+    var ma = document.getElementById('khuMa');
+    if (CONFIG.maPhong) ma.innerHTML = 'Hoặc mở app Zoom, bấm <b>Tham gia</b>, gõ mã phòng <b>' + CONFIG.maPhong + '</b>' + (CONFIG.matKhau ? ', mật khẩu <b>' + CONFIG.matKhau + '</b>' : '') + '.';
+    else ma.style.display = 'none';
+    document.getElementById('khuForm').style.display = 'none';
+    document.getElementById('khuXong').style.display = 'block';
+    setTimeout(function(){ location.href = CONFIG.zoomLink; }, 400);
+  });
+})();
+</script>
+</body>
+</html>
